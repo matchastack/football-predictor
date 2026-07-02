@@ -1,0 +1,61 @@
+[
+  { "id": "mex", "name": "Mexico", "code": "MEX", "flag": "🇲🇽", "group": "A", "elo": 1850, "host": true },
+  { "id": "rsa", "name": "South Africa", "code": "RSA", "flag": "🇿🇦", "group": "A", "elo": 1650 },
+  { "id": "kor", "name": "South Korea", "code": "KOR", "flag": "🇰🇷", "group": "A", "elo": 1790 },
+  { "id": "cze", "name": "Czechia", "code": "CZE", "flag": "🇨🇿", "group": "A", "elo": 1730 },
+
+  { "id": "can", "name": "Canada", "code": "CAN", "flag": "🇨🇦", "group": "B", "elo": 1790, "host": true },
+  { "id": "sui", "name": "Switzerland", "code": "SUI", "flag": "🇨🇭", "group": "B", "elo": 1840 },
+  { "id": "qat", "name": "Qatar", "code": "QAT", "flag": "🇶🇦", "group": "B", "elo": 1590 },
+  { "id": "bih", "name": "Bosnia and Herzegovina", "code": "BIH", "flag": "🇧🇦", "group": "B", "elo": 1690 },
+
+  { "id": "bra", "name": "Brazil", "code": "BRA", "flag": "🇧🇷", "group": "C", "elo": 2020 },
+  { "id": "mar", "name": "Morocco", "code": "MAR", "flag": "🇲🇦", "group": "C", "elo": 1900 },
+  { "id": "hai", "name": "Haiti", "code": "HAI", "flag": "🇭🇹", "group": "C", "elo": 1500 },
+  { "id": "sco", "name": "Scotland", "code": "SCO", "flag": "🏴󠁧󠁢󠁳󠁣󠁴󠁿", "group": "C", "elo": 1740 },
+
+  { "id": "usa", "name": "United States", "code": "USA", "flag": "🇺🇸", "group": "D", "elo": 1810, "host": true },
+  { "id": "par", "name": "Paraguay", "code": "PAR", "flag": "🇵🇾", "group": "D", "elo": 1740 },
+  { "id": "aus", "name": "Australia", "code": "AUS", "flag": "🇦🇺", "group": "D", "elo": 1750 },
+  { "id": "tur", "name": "Türkiye", "code": "TUR", "flag": "🇹🇷", "group": "D", "elo": 1810 },
+
+  { "id": "ger", "name": "Germany", "code": "GER", "flag": "🇩🇪", "group": "E", "elo": 1960 },
+  { "id": "cur", "name": "Curaçao", "code": "CUW", "flag": "🇨🇼", "group": "E", "elo": 1500 },
+  { "id": "civ", "name": "Côte d'Ivoire", "code": "CIV", "flag": "🇨🇮", "group": "E", "elo": 1750 },
+  { "id": "ecu", "name": "Ecuador", "code": "ECU", "flag": "🇪🇨", "group": "E", "elo": 1870 },
+
+  { "id": "ned", "name": "Netherlands", "code": "NED", "flag": "🇳🇱", "group": "F", "elo": 1990 },
+  { "id": "jpn", "name": "Japan", "code": "JPN", "flag": "🇯🇵", "group": "F", "elo": 1880 },
+  { "id": "tun", "name": "Tunisia", "code": "TUN", "flag": "🇹🇳", "group": "F", "elo": 1700 },
+  { "id": "swe", "name": "Sweden", "code": "SWE", "flag": "🇸🇪", "group": "F", "elo": 1780 },
+
+  { "id": "bel", "name": "Belgium", "code": "BEL", "flag": "🇧🇪", "group": "G", "elo": 1930 },
+  { "id": "egy", "name": "Egypt", "code": "EGY", "flag": "🇪🇬", "group": "G", "elo": 1750 },
+  { "id": "irn", "name": "Iran", "code": "IRN", "flag": "🇮🇷", "group": "G", "elo": 1760 },
+  { "id": "nzl", "name": "New Zealand", "code": "NZL", "flag": "🇳🇿", "group": "G", "elo": 1560 },
+
+  { "id": "esp", "name": "Spain", "code": "ESP", "flag": "🇪🇸", "group": "H", "elo": 2180 },
+  { "id": "cpv", "name": "Cape Verde", "code": "CPV", "flag": "🇨🇻", "group": "H", "elo": 1560 },
+  { "id": "ksa", "name": "Saudi Arabia", "code": "KSA", "flag": "🇸🇦", "group": "H", "elo": 1640 },
+  { "id": "uru", "name": "Uruguay", "code": "URU", "flag": "🇺🇾", "group": "H", "elo": 1930 },
+
+  { "id": "fra", "name": "France", "code": "FRA", "flag": "🇫🇷", "group": "I", "elo": 2050 },
+  { "id": "sen", "name": "Senegal", "code": "SEN", "flag": "🇸🇳", "group": "I", "elo": 1830 },
+  { "id": "irq", "name": "Iraq", "code": "IRQ", "flag": "🇮🇶", "group": "I", "elo": 1580 },
+  { "id": "nor", "name": "Norway", "code": "NOR", "flag": "🇳🇴", "group": "I", "elo": 1900 },
+
+  { "id": "arg", "name": "Argentina", "code": "ARG", "flag": "🇦🇷", "group": "J", "elo": 2150 },
+  { "id": "alg", "name": "Algeria", "code": "ALG", "flag": "🇩🇿", "group": "J", "elo": 1740 },
+  { "id": "aut", "name": "Austria", "code": "AUT", "flag": "🇦🇹", "group": "J", "elo": 1830 },
+  { "id": "jor", "name": "Jordan", "code": "JOR", "flag": "🇯🇴", "group": "J", "elo": 1620 },
+
+  { "id": "por", "name": "Portugal", "code": "POR", "flag": "🇵🇹", "group": "K", "elo": 2010 },
+  { "id": "uzb", "name": "Uzbekistan", "code": "UZB", "flag": "🇺🇿", "group": "K", "elo": 1650 },
+  { "id": "col", "name": "Colombia", "code": "COL", "flag": "🇨🇴", "group": "K", "elo": 1950 },
+  { "id": "cod", "name": "DR Congo", "code": "COD", "flag": "🇨🇩", "group": "K", "elo": 1640 },
+
+  { "id": "eng", "name": "England", "code": "ENG", "flag": "🏴󠁧󠁢󠁥󠁮󠁧󠁿", "group": "L", "elo": 2000 },
+  { "id": "cro", "name": "Croatia", "code": "CRO", "flag": "🇭🇷", "group": "L", "elo": 1910 },
+  { "id": "gha", "name": "Ghana", "code": "GHA", "flag": "🇬🇭", "group": "L", "elo": 1690 },
+  { "id": "pan", "name": "Panama", "code": "PAN", "flag": "🇵🇦", "group": "L", "elo": 1660 }
+]

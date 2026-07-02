@@ -1,0 +1,112 @@
+[
+  {
+    "id": "goalcast",
+    "name": "GoalCast DC",
+    "provider": "Custom model (this site)",
+    "kind": "custom",
+    "color": "#34ac63",
+    "tagline": "Elo-informed Dixon–Coles bivariate Poisson, exact-score optimized",
+    "bias": { "favoriteBias": 1.0, "goalBias": 1.0, "drawAversion": 0.0, "temperature": 0.0 },
+    "track1": null
+  },
+  {
+    "id": "gpt5",
+    "name": "GPT-5.2",
+    "provider": "OpenAI",
+    "kind": "llm",
+    "color": "#74aa9c",
+    "tagline": "Flagship reasoning model, queried with live web search",
+    "bias": { "favoriteBias": 1.18, "goalBias": 1.06, "drawAversion": 0.55, "temperature": 0.55 },
+    "track1": { "champion": "arg", "runnerUp": "fra", "semifinalists": ["arg", "fra", "esp", "eng"], "goldenBoot": "Kylian Mbappé" }
+  },
+  {
+    "id": "claude",
+    "name": "Claude Opus 4.8",
+    "provider": "Anthropic",
+    "kind": "llm",
+    "color": "#d97757",
+    "tagline": "Careful hedger — rarely strays from the favorites",
+    "bias": { "favoriteBias": 1.10, "goalBias": 0.97, "drawAversion": 0.35, "temperature": 0.45 },
+    "track1": { "champion": "arg", "runnerUp": "esp", "semifinalists": ["arg", "esp", "fra", "por"], "goldenBoot": "Lionel Messi" }
+  },
+  {
+    "id": "gemini",
+    "name": "Gemini 3 Pro",
+    "provider": "Google",
+    "kind": "llm",
+    "color": "#4e86f7",
+    "tagline": "Grounded with Search — loves a data-backed favorite",
+    "bias": { "favoriteBias": 1.22, "goalBias": 1.02, "drawAversion": 0.6, "temperature": 0.5 },
+    "track1": { "champion": "esp", "runnerUp": "arg", "semifinalists": ["esp", "arg", "fra", "eng"], "goldenBoot": "Lamine Yamal" }
+  },
+  {
+    "id": "grok",
+    "name": "Grok 4.1",
+    "provider": "xAI",
+    "kind": "llm",
+    "color": "#9aa0ae",
+    "tagline": "Aggressive caller — big scorelines, bold upsets",
+    "bias": { "favoriteBias": 0.92, "goalBias": 1.22, "drawAversion": 0.75, "temperature": 0.85 },
+    "track1": { "champion": "arg", "runnerUp": "bra", "semifinalists": ["arg", "bra", "fra", "ned"], "goldenBoot": "Erling Haaland" }
+  },
+  {
+    "id": "deepseek",
+    "name": "DeepSeek V4",
+    "provider": "DeepSeek",
+    "kind": "llm",
+    "color": "#5f6bf5",
+    "tagline": "Statistical grinder with a taste for narrow wins",
+    "bias": { "favoriteBias": 1.05, "goalBias": 0.88, "drawAversion": 0.3, "temperature": 0.5 },
+    "track1": { "champion": "arg", "runnerUp": "fra", "semifinalists": ["arg", "fra", "esp", "bra"], "goldenBoot": "Kylian Mbappé" }
+  },
+  {
+    "id": "mistral",
+    "name": "Mistral Large 3",
+    "provider": "Mistral AI",
+    "kind": "llm",
+    "color": "#f0762a",
+    "tagline": "European specialist — backs the continental sides",
+    "bias": { "favoriteBias": 1.08, "goalBias": 1.0, "drawAversion": 0.45, "temperature": 0.65 },
+    "track1": { "champion": "fra", "runnerUp": "esp", "semifinalists": ["fra", "esp", "eng", "por"], "goldenBoot": "Kylian Mbappé" }
+  },
+  {
+    "id": "llama",
+    "name": "Llama 4 Behemoth",
+    "provider": "Meta",
+    "kind": "llm",
+    "color": "#3d7ef2",
+    "tagline": "Open-weights heavyweight, streaky but fearless",
+    "bias": { "favoriteBias": 0.98, "goalBias": 1.1, "drawAversion": 0.65, "temperature": 0.8 },
+    "track1": { "champion": "arg", "runnerUp": "eng", "semifinalists": ["arg", "eng", "bra", "ger"], "goldenBoot": "Harry Kane" }
+  },
+  {
+    "id": "qwen",
+    "name": "Qwen 3 Max",
+    "provider": "Alibaba",
+    "kind": "llm",
+    "color": "#8b5cf6",
+    "tagline": "Cool-headed — happy to call the 1-1",
+    "bias": { "favoriteBias": 1.02, "goalBias": 0.92, "drawAversion": 0.2, "temperature": 0.55 },
+    "track1": { "champion": "esp", "runnerUp": "fra", "semifinalists": ["esp", "fra", "arg", "ned"], "goldenBoot": "Lamine Yamal" }
+  },
+  {
+    "id": "kimi",
+    "name": "Kimi K2.5",
+    "provider": "Moonshot AI",
+    "kind": "llm",
+    "color": "#2dc7c4",
+    "tagline": "Long-context researcher, form-table devotee",
+    "bias": { "favoriteBias": 1.15, "goalBias": 1.04, "drawAversion": 0.5, "temperature": 0.6 },
+    "track1": { "champion": "arg", "runnerUp": "esp", "semifinalists": ["arg", "esp", "eng", "col"], "goldenBoot": "Lionel Messi" }
+  },
+  {
+    "id": "glm",
+    "name": "GLM-5",
+    "provider": "Zhipu AI",
+    "kind": "llm",
+    "color": "#e46fa8",
+    "tagline": "Contrarian — hunts value away from the crowd",
+    "bias": { "favoriteBias": 0.85, "goalBias": 1.0, "drawAversion": 0.4, "temperature": 0.9 },
+    "track1": { "champion": "bra", "runnerUp": "arg", "semifinalists": ["bra", "arg", "esp", "mar"], "goldenBoot": "Vinícius Júnior" }
+  }
+]

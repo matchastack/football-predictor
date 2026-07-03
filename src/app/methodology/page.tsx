@@ -93,6 +93,37 @@ export default function MethodologyPage() {
         </p>
       </Section>
 
+      <Section title="Betting simulation">
+        <p>
+          The <Link href="/betting/" className="text-pitch-400 hover:underline">betting page</Link> converts
+          predictions into money: every scored match gets a correct-score market quoting 0-0 through 4-4 plus
+          &ldquo;Any Other Score&rdquo;, and every model stakes a flat <strong className="text-white">$5</strong> on
+          its exact-score pick at the pre-match quote. Bets settle on the 90-minute score.
+        </p>
+        <ul className="list-disc space-y-2 pl-5">
+          <li>
+            <strong className="text-white">Odds.</strong> Live Singapore Pools quotes cannot be fetched from this
+            deployment (the site is blocked here), so the market is modeled in their style: a separate
+            bookmaker Elo book (pure Elo, its own goal mapping, flatter Dixon–Coles correction) prices fair
+            probabilities, a ~24% overround is applied — typical of retail correct-score markets — with small
+            deterministic jitter, bookmaker-style rounding, and a 251.0 cap. The bookmaker deliberately does not
+            share GoalCast&apos;s in-tournament learning, so genuine edges can exist. To use real quotes, write
+            them into <code className="text-pitch-300">data/generated/computed.json</code>&apos;s odds map (same
+            shape) or extend <code className="text-pitch-300">src/lib/engine/odds.ts</code> with a feed adapter.
+          </li>
+          <li>
+            <strong className="text-white">Strategy lab.</strong> Because a single most-likely scoreline hits only
+            ~10–15% of the time, the simulator also evaluates spreading stakes: $5 on each of the top 2 or top 3
+            scorelines from GoalCast&apos;s distribution, and a value plan that bets only where model probability
+            × odds &gt; 1.10 (with at least a 5% chance). Everything is settled walk-forward with pre-match
+            information only.
+          </li>
+        </ul>
+        <p className="text-ink-400">
+          This is a simulation for model evaluation. Nothing on this site is betting advice.
+        </p>
+      </Section>
+
       <Section title="Data">
         <p>
           Fixtures, group results, and knockout results reflect the real 2026 FIFA World Cup as of July 2, 2026

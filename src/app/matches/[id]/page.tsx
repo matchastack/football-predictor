@@ -12,6 +12,74 @@ import {
   resultString,
   STAGE_LABELS,
 } from '@/lib/data';
+import type { Match, OddsTable } from '@/lib/types';
+
+function OddsMarket({ match, table }: { match: Match; table: OddsTable }) {
+  const sides = matchSides(match);
+  const score = match.score;
+  const winH = score && score.home <= 4 ? score.home : -1;
+  const winA = score && score.away <= 4 ? score.away : -1;
+  const aosWon = !!score && (score.home > 4 || score.away > 4);
+  const pick = computed.predictions[match.id]?.goalcast;
+  return (
+    <div className="card p-5">
+      <div className="microlabel mb-1">Correct-score market</div>
+      <p className="mb-3 text-[12px] text-ink-500">
+        Modeled Singapore Pools-style quotes · rows {sides.home.team?.code}, columns {sides.away.team?.code} ·{' '}
+        {score ? 'winning line highlighted' : 'pre-match'}
+      </p>
+      <table className="w-full text-center text-[13px] tabular-nums">
+        <thead>
+          <tr>
+            <th />
+            {[0, 1, 2, 3, 4].map((a) => (
+              <th key={a} className="microlabel pb-1.5 font-semibold">
+                {a}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.scores.map((row, h) => (
+            <tr key={h}>
+              <td className="microlabel pr-2 font-semibold">{h}</td>
+              {row.map((odds, a) => {
+                const won = h === winH && a === winA;
+                const isPick = pick && pick.home === h && pick.away === a;
+                return (
+                  <td key={a} className="p-0.5">
+                    <div
+                      className={`rounded-md py-1.5 ${
+                        won
+                          ? 'bg-pitch-500/20 font-bold text-pitch-300 ring-1 ring-pitch-500/50'
+                          : isPick
+                            ? 'bg-white/[0.06] font-semibold text-white ring-1 ring-white/20'
+                            : 'bg-white/[0.03] text-ink-300'
+                      }`}
+                      title={`${sides.home.team?.code} ${h}–${a} ${sides.away.team?.code}${isPick ? ' · GoalCast pick' : ''}`}
+                    >
+                      {odds.toFixed(odds >= 50 ? 0 : 2)}
+                    </div>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="mt-2 flex items-center justify-between text-[12px]">
+        <span className={`rounded-md px-2 py-1 ${aosWon ? 'tier-exact font-bold' : 'bg-white/[0.03] text-ink-400'}`}>
+          Any Other Score @ {table.aos.toFixed(2)}
+        </span>
+        {pick && (
+          <span className="text-ink-500">
+            ▢ GoalCast pick · <Link href="/betting/" className="text-pitch-400 hover:underline">betting sim →</Link>
+          </span>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return matches.map((m) => ({ id: m.id }));
@@ -99,7 +167,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
             Computed strictly from information available before kickoff · expected goals{' '}
             {detail.lambdaHome.toFixed(2)} vs {detail.lambdaAway.toFixed(2)}
           </p>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
             <div className="card p-5">
               <div className="microlabel mb-3">Win / draw / win</div>
               <div className="flex h-5 w-full gap-0.5 overflow-hidden rounded-[4px]">
@@ -145,6 +213,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
                 ))}
               </div>
             </div>
+            {computed.odds[match.id] && <OddsMarket match={match} table={computed.odds[match.id]} />}
           </div>
         </section>
       )}

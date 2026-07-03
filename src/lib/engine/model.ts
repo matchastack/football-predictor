@@ -61,7 +61,7 @@ function poissonPmf(lambda: number, k: number): number {
 }
 
 /** Dixon–Coles adjusted joint score grid, normalized. grid[h][a] = P(home=h, away=a). */
-export function scoreGrid(lambdaHome: number, lambdaAway: number): number[][] {
+export function scoreGrid(lambdaHome: number, lambdaAway: number, rho: number = RHO): number[][] {
   const ph = Array.from({ length: MAX_GOALS + 1 }, (_, k) => poissonPmf(lambdaHome, k));
   const pa = Array.from({ length: MAX_GOALS + 1 }, (_, k) => poissonPmf(lambdaAway, k));
   const grid: number[][] = [];
@@ -70,10 +70,10 @@ export function scoreGrid(lambdaHome: number, lambdaAway: number): number[][] {
     grid[h] = [];
     for (let a = 0; a <= MAX_GOALS; a++) {
       let p = ph[h] * pa[a];
-      if (h === 0 && a === 0) p *= 1 - lambdaHome * lambdaAway * RHO;
-      else if (h === 1 && a === 0) p *= 1 + lambdaAway * RHO;
-      else if (h === 0 && a === 1) p *= 1 + lambdaHome * RHO;
-      else if (h === 1 && a === 1) p *= 1 - RHO;
+      if (h === 0 && a === 0) p *= 1 - lambdaHome * lambdaAway * rho;
+      else if (h === 1 && a === 0) p *= 1 + lambdaAway * rho;
+      else if (h === 0 && a === 1) p *= 1 + lambdaHome * rho;
+      else if (h === 1 && a === 1) p *= 1 - rho;
       grid[h][a] = p;
       total += p;
     }

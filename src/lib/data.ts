@@ -90,3 +90,14 @@ export function isEliminated(teamId: string): boolean {
 export function pct(x: number, digits = 1): string {
   return `${(x * 100).toFixed(digits)}%`;
 }
+
+export function money(x: number, digits = 2): string {
+  return `${x < 0 ? '−' : '+'}$${Math.abs(x).toFixed(digits)}`;
+}
+
+export const STRATEGY_COLORS: Record<string, string> = {
+  top1: '#3987e5',
+  top2: '#199e70',
+  top3: '#c98500',
+  value3: '#9085e9',
+};

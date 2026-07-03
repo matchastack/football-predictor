@@ -49,12 +49,18 @@ export default function HomePage() {
           <div>
             <h2 className="text-xl font-bold text-white">Track 2 — match-by-match leaderboard</h2>
             <p className="mt-1 text-sm text-ink-400">
-              Exact score 3 pts · goal difference 2 · outcome 1 · knockout advancer +1
+              Exact score 3 pts · goal difference 2 · outcome 1 · knockout advancer +1 · Bet P&L: $5 on every
+              pick at correct-score odds
             </p>
           </div>
-          <Link href="/methodology/" className="text-sm font-medium text-pitch-400 hover:underline">
-            Scoring rules →
-          </Link>
+          <div className="flex shrink-0 gap-4">
+            <Link href="/betting/" className="text-sm font-medium text-pitch-400 hover:underline">
+              Betting sim →
+            </Link>
+            <Link href="/methodology/" className="text-sm font-medium text-pitch-400 hover:underline">
+              Scoring rules →
+            </Link>
+          </div>
         </div>
         <div className="grid gap-6 lg:grid-cols-5">
           <div className="lg:col-span-3">

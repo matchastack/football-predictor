@@ -46,9 +46,16 @@ export interface WalkForwardResult {
 /**
  * Replays the tournament chronologically. Every prediction for a played match
  * is generated from ratings that only saw earlier matches, so scores and
- * accuracy below are honest out-of-sample numbers.
+ * accuracy below are honest out-of-sample numbers. The optional onMatch hook
+ * receives each match's pre-kickoff score grid and predictions (the betting
+ * simulation plugs in here).
  */
-export function walkForward(matches: Match[], teams: Team[], agents: Agent[]): WalkForwardResult {
+export function walkForward(
+  matches: Match[],
+  teams: Team[],
+  agents: Agent[],
+  onMatch?: (match: Match, grid: number[][], preds: Record<string, Prediction>) => void,
+): WalkForwardResult {
   const states: States = new Map(teams.map((t) => [t.id, initialState(t.elo)]));
   const hosts = new Set(teams.filter((t) => t.host).map((t) => t.id));
   const predictions: Record<string, Record<string, Prediction>> = {};
@@ -100,6 +107,7 @@ export function walkForward(matches: Match[], teams: Team[], agents: Agent[]): W
       matchPreds[agent.id] = pred;
     }
     predictions[match.id] = matchPreds;
+    onMatch?.(match, grid, matchPreds);
 
     if (match.status === 'played' && match.score) {
       const advancer = ko ? actualAdvancer(match) : undefined;

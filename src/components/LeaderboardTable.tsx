@@ -1,7 +1,8 @@
 import Link from 'next/link';
-import { computed, getAgent, pct } from '@/lib/data';
+import { computed, getAgent, money, pct } from '@/lib/data';
 
 export default function LeaderboardTable({ compact = false }: { compact?: boolean }) {
+  const pnlByAgent = new Map(computed.betting.agents.map((r) => [r.agentId, r.profit]));
   return (
     <div className="card overflow-x-auto">
       <table className="w-full text-sm">
@@ -18,7 +19,10 @@ export default function LeaderboardTable({ compact = false }: { compact?: boolea
                 <th className="microlabel hidden px-2 py-3 text-right font-semibold md:table-cell">Adv. bonus</th>
               </>
             )}
-            <th className="microlabel px-4 py-3 text-right font-semibold">Exact rate</th>
+            <th className="microlabel px-2 py-3 text-right font-semibold">Exact rate</th>
+            <th className="microlabel px-4 py-3 text-right font-semibold" title="$5 on each model's exact-score pick at correct-score odds">
+              Bet P&L
+            </th>
           </tr>
         </thead>
         <tbody>
@@ -57,8 +61,18 @@ export default function LeaderboardTable({ compact = false }: { compact?: boolea
                     </td>
                   </>
                 )}
-                <td className="px-4 py-2.5 text-right tabular-nums text-ink-200">
+                <td className="px-2 py-2.5 text-right tabular-nums text-ink-200">
                   {pct(row.exact / Math.max(1, row.played))}
+                </td>
+                <td className="px-4 py-2.5 text-right">
+                  <Link
+                    href="/betting/"
+                    className={`font-semibold tabular-nums hover:underline ${
+                      (pnlByAgent.get(row.agentId) ?? 0) >= 0 ? 'text-pitch-300' : 'text-red-400'
+                    }`}
+                  >
+                    {money(pnlByAgent.get(row.agentId) ?? 0, 0)}
+                  </Link>
                 </td>
               </tr>
             );

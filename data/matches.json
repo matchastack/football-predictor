@@ -93,7 +93,7 @@
   { "id": "m80", "stage": "r32", "date": "2026-07-01", "home": "eng", "away": "cod", "venue": "Mercedes-Benz Stadium, Atlanta", "status": "played", "score": { "home": 2, "away": 1 } },
   { "id": "m81", "stage": "r32", "date": "2026-07-01", "home": "bel", "away": "sen", "venue": "Lumen Field, Seattle", "status": "played", "score": { "home": 2, "away": 2 }, "et": { "home": 3, "away": 2 } },
   { "id": "m82", "stage": "r32", "date": "2026-07-01", "home": "usa", "away": "bih", "venue": "Lincoln Financial Field, Philadelphia", "status": "played", "score": { "home": 2, "away": 0 } },
-  { "id": "m83", "stage": "r32", "date": "2026-07-02", "home": "esp", "away": "aut", "venue": "SoFi Stadium, Los Angeles", "status": "scheduled" },
+  { "id": "m83", "stage": "r32", "date": "2026-07-02", "home": "esp", "away": "aut", "venue": "SoFi Stadium, Los Angeles", "status": "played", "score": { "home": 3, "away": 0 } },
   { "id": "m84", "stage": "r32", "date": "2026-07-02", "home": "sui", "away": "alg", "venue": "BC Place, Vancouver", "status": "scheduled" },
   { "id": "m85", "stage": "r32", "date": "2026-07-02", "home": "por", "away": "cro", "venue": "Toronto Stadium", "status": "scheduled" },
   { "id": "m86", "stage": "r32", "date": "2026-07-03", "home": "aus", "away": "egy", "venue": "AT&T Stadium, Dallas", "status": "scheduled" },

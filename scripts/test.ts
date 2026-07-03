@@ -76,4 +76,57 @@ test('advancer probability favors the stronger side but stays in (0,1)', () => {
   assert.ok(p > 0.6 && p < 1);
 });
 
+import { createBettingBook } from '../src/lib/engine/betting';
+import { oddsFor, quoteMatch, initBookie, settleKey } from '../src/lib/engine/odds';
+import type { Agent, Team } from '../src/lib/types';
+
+const fakeTeams: Team[] = [
+  { id: 'a', name: 'A', code: 'A', flag: '', group: 'A', elo: 1950 },
+  { id: 'b', name: 'B', code: 'B', flag: '', group: 'A', elo: 1700 },
+];
+const fakeAgents: Agent[] = [
+  { id: 'goalcast', name: 'GC', provider: '', kind: 'custom', color: '#fff', tagline: '', bias: { favoriteBias: 1, goalBias: 1, drawAversion: 0, temperature: 0 }, track1: null },
+];
+
+test('odds carry a bookmaker margin (implied probabilities sum > 1)', () => {
+  const table = quoteMatch(
+    { id: 't1', stage: 'group', date: '2026-06-11', home: 'a', away: 'b', status: 'scheduled' } as Match,
+    new Set(),
+    initBookie(fakeTeams),
+  );
+  let implied = 1 / table.aos;
+  for (const row of table.scores) for (const o of row) implied += 1 / o;
+  assert.ok(implied > 1.1 && implied < 1.6, `implied sum ${implied}`);
+});
+
+test('scores beyond the quoted grid settle as Any Other Score', () => {
+  assert.equal(settleKey(7, 1), 'AOS');
+  assert.equal(settleKey(4, 4), '4-4');
+  assert.equal(settleKey(2, 1), '2-1');
+});
+
+test('betting book settles a winning exact-score pick at quoted odds', () => {
+  const match = { id: 't2', stage: 'group', date: '2026-06-11', home: 'a', away: 'b', status: 'played', score: { home: 2, away: 0 } } as Match;
+  const book = createBettingBook(fakeTeams, fakeAgents);
+  const expected = quoteMatch(match, new Set(), initBookie(fakeTeams));
+  const grid = scoreGrid(2.0, 0.7);
+  book.onMatch(match, grid, { goalcast: { home: 2, away: 0 } });
+  const { odds, betting } = book.finish();
+  assert.deepEqual(odds['t2'], expected);
+  const row = betting.agents[0];
+  assert.equal(row.wins, 1);
+  assert.ok(Math.abs(row.profit - (oddsFor(expected, '2-0') * 5 - 5)) < 1e-9);
+  const top1 = betting.strategies.find((s) => s.id === 'top1')!;
+  assert.equal(top1.log.length, 1);
+  assert.equal(top1.staked, 5);
+});
+
+test('losing bets cost exactly the stake', () => {
+  const match = { id: 't3', stage: 'group', date: '2026-06-11', home: 'a', away: 'b', status: 'played', score: { home: 0, away: 3 } } as Match;
+  const book = createBettingBook(fakeTeams, fakeAgents);
+  book.onMatch(match, scoreGrid(2.0, 0.7), { goalcast: { home: 2, away: 0 } });
+  const { betting } = book.finish();
+  assert.equal(betting.agents[0].profit, -5);
+});
+
 console.log(`\n${passed} tests passed.`);

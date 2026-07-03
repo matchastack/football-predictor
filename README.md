@@ -9,11 +9,14 @@ models compete against **GoalCast DC**, a custom statistical engine built in thi
 
 ## Highlights
 
-- **Real data.** All 72 group-stage results and the first ten Round-of-32 ties of the real 2026 World Cup
-  (as of July 2, 2026) are in `data/matches.json`, alongside the full remaining schedule through the final.
-- **Custom model that wins on exact scores.** GoalCast DC currently leads the arena with **90 pts and a
-  14.6% exact-score hit rate** over 82 scored matches — every prediction generated walk-forward with no
+- **Real data.** All 72 group-stage results and the first eleven Round-of-32 ties of the real 2026 World Cup
+  (as of July 3, 2026) are in `data/matches.json`, alongside the full remaining schedule through the final.
+- **Custom model that wins on exact scores.** GoalCast DC currently leads the arena with **92 pts and a
+  14.5% exact-score hit rate** over 83 scored matches — every prediction generated walk-forward with no
   hindsight.
+- **Betting simulator.** Every scored match gets a Singapore Pools-style correct-score market (0-0..4-4 +
+  Any Other Score, ~24% margin); every model's pick is backed with a flat **$5 bet**, and a strategy lab
+  compares staking plans — betting the top 2 scorelines currently beats single-pick betting.
 - **Two scoring tracks**, mirroring the baseline site: Track 1 (pre-tournament calls: champion, runner-up,
   semi-finalists, Golden Boot) and Track 2 (match-by-match points).
 - **Monte Carlo title odds.** 10,000 simulations of the remaining bracket from the model's live ratings.
@@ -44,6 +47,21 @@ Implemented in TypeScript in `src/lib/engine/` (~250 lines, no ML dependencies):
 | Knockout: correct advancing team | **+1 bonus** |
 
 Track 1: champion 8 · runner-up 4 · each semi-finalist 2 · Golden Boot 4, settled after the final.
+
+## Betting simulator ($5 stakes)
+
+The `/betting` page turns picks into money. A simulated bookmaker (its own Elo book, distinct from GoalCast,
+with a retail-typical ~24% overround and bookmaker-style rounding) quotes a correct-score market for every
+match in the style of [Singapore Pools](https://online.singaporepools.com/en/sports) — live quotes can't be
+fetched from this environment, so the market is modeled and labeled as such; a real feed can be plugged into
+`src/lib/engine/odds.ts`. Bets settle on the 90-minute score at the pre-match quote:
+
+- **Model bankrolls** — every model stakes $5 on its own exact-score pick each match (the leaderboard's
+  "Bet P&L" column).
+- **Strategy lab** — the same GoalCast distribution under four staking plans: top score only, **top 2
+  scores**, top 3 scores, and value picks (only lines where model probability × odds > 1.10). Spreading $5
+  across the two most probable scorelines is currently the most profitable plan (+9.3% ROI vs −6.3% for
+  single-pick), with the full cumulative-P&L history charted and every bet logged.
 
 ## Demo mode vs. live mode
 

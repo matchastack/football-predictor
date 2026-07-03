@@ -12,6 +12,7 @@ const navItems = [
   { href: '/', label: 'Leaderboard' },
   { href: '/matches/', label: 'Matches' },
   { href: '/models/', label: 'Models' },
+  { href: '/betting/', label: 'Betting' },
   { href: '/methodology/', label: 'Methodology' },
 ];
 

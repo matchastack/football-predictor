@@ -101,6 +101,55 @@ export interface TitleOdds {
   semifinal: number;
 }
 
+/** Quoted correct-score market: decimal odds for 0-0..4-4 plus Any Other Score. */
+export interface OddsTable {
+  /** odds[h][a] for h,a in 0..4 */
+  scores: number[][];
+  aos: number;
+}
+
+export interface BetPick {
+  /** "2-1" or "AOS" */
+  score: string;
+  odds: number;
+  won: boolean;
+}
+
+export interface BetLogEntry {
+  matchId: string;
+  picks: BetPick[];
+  result: string;
+  pnl: number;
+}
+
+export interface BettingAgentRow {
+  agentId: string;
+  bets: number;
+  staked: number;
+  profit: number;
+  wins: number;
+  timeline: number[];
+}
+
+export interface StrategyRow {
+  id: string;
+  name: string;
+  description: string;
+  bets: number;
+  staked: number;
+  profit: number;
+  wins: number;
+  skipped: number;
+  timeline: number[];
+  log: BetLogEntry[];
+}
+
+export interface BettingComputed {
+  stake: number;
+  agents: BettingAgentRow[];
+  strategies: StrategyRow[];
+}
+
 export interface Computed {
   generatedAt: string;
   predictions: Record<string, Record<string, Prediction>>;
@@ -111,4 +160,6 @@ export interface Computed {
   goalcastTrack1: Track1Picks;
   eliminated: string[];
   simRuns: number;
+  odds: Record<string, OddsTable>;
+  betting: BettingComputed;
 }
